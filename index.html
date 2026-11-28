@@ -3435,6 +3435,17 @@ label[for]{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:no
 @media(prefers-reduced-motion:reduce){.owls-enter{transition:none}.owls-enter:hover{transform:none}}
 
 
+/* Portal Builder: a separate, owner-only preview inside Owl’s Lessons. */
+.owls-builder{margin:1.25rem 0 0;padding:clamp(.7rem,2vw,1rem);max-width:43ch;border:1px solid #a989bf;
+  border-radius:14px;background:#211938;color:#f5eafb;
+  font:500 .91rem/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.owls-builder p{margin:.05rem 0 .45rem}
+.owls-builder a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;max-width:100%;
+  text-align:center;padding:.5rem .8rem;border:1px solid #e0bcff;border-radius:10px;
+  background:#dac1f7;color:#251939;font-weight:800;text-decoration:none}
+.owls-builder a:hover{background:#f1defe}
+.owls-builder a:focus-visible{outline:3px solid #b5eee1;outline-offset:3px}
+
 /* Match the original Hub room rather than a green generic illustration. */
 .owls-school-hero{background:linear-gradient(120deg,#171536f5,#192452ed 65%,#2e2354ed)!important;border-color:#be9bbf!important}
 .owls-school-copy h1 em{color:#dcb6ff!important}
@@ -4287,6 +4298,11 @@ label[for]{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:no
         <p class="owls-body">Beyond this door waits your own learning world: explore your assignments, follow your progress, and make each discovery your own.</p>
         <a class="owls-enter" href="https://homeschool.treeandemberco.com/" aria-label="Open Owl's Lessons private family-code sign-in">Enter Owl’s Lessons <span aria-hidden="true">↗</span></a>
         <p class="owls-school-note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span>Private family-code login. Parents have a separate PIN. Student work and family records never appear on the public website.</span></p>
+        <section class="owls-builder" aria-labelledby="owls-builder-title">
+          <p id="owls-builder-title"><strong>Portal Builder</strong></p>
+          <p id="owls-builder-access">Design a learning portal. The builder is in private review for the site owner; family enrollment is not open.</p>
+          <a href="https://builder.treeandemberco.com/" aria-describedby="owls-builder-access" referrerpolicy="no-referrer">Open the Portal Builder</a>
+        </section>
       </div>
       <div class="owls-school-art" aria-hidden="true">
         <svg viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg" role="presentation">
