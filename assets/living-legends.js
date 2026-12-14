@@ -53,6 +53,8 @@
       const group=groups.find(section=>section.id===id);
       if(!group)return;
       event.preventDefault();
+      if(indexed.some(({entries})=>entries.some(({entry})=>window.location.hash==='#'+entry.id)))
+        window.history.replaceState(null,'','#living-library');
       // Archive navigation should always reveal the requested group,
       // even if a prior atlas search filtered it out.
       search.value='';
@@ -63,4 +65,27 @@
     });
   });
   selectCollection('all');
+
+  // A direct note link opens just that disclosure even after a stale atlas filter.
+  function revealBookmarkedNote(){
+    const hash=window.location.hash;
+    const note=indexed.flatMap(({entries})=>entries).find(({entry})=>hash==='#'+entry.id)?.entry;
+    if(!note)return;
+    search.value='';
+    const collection=note.closest('[data-legend-collection]');
+    selectCollection(collection.dataset.legendCollection);
+    note.open=true;
+    window.requestAnimationFrame(()=>{
+      if(window.location.hash!==hash)return;
+      note.querySelector('summary').focus({preventScroll:true});
+      note.scrollIntoView({behavior:'instant',block:'start'});
+    });
+  }
+  window.addEventListener('hashchange',revealBookmarkedNote);
+  room.closest('.library')?.querySelector('#living-archive-note-results')?.addEventListener('click',event=>{
+    const link=event.target.closest('a');
+    // Existing hash assignments do not fire hashchange when revisiting the same note.
+    if(link?.hash===window.location.hash)revealBookmarkedNote();
+  });
+  revealBookmarkedNote();
 })();

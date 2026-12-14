@@ -3566,15 +3566,21 @@ label[for]{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:no
         <p class="realm-feature">The Archive · First shelves</p><h2 id="library-archive-heading">Find a trail</h2>
         <label class="realm-field" for="living-archive-search">Search subjects on this shelf</label>
         <input class="realm-search" id="living-archive-search" type="search" placeholder="Try spiders, folklore, birds…" autocomplete="off" aria-describedby="living-archive-help">
-        <p class="realm-quiet" id="living-archive-help">Searches the titles listed here, not yet the complete future Library database.</p>
+        <p class="realm-quiet" id="living-archive-help">Searches the public shelf titles and nine field notes below. Your search stays in this browser.</p>
         <ul class="realm-catalog" id="living-archive-results">
-          <li data-realm-query="dew web spiders nature observation photography"><strong>Dew Web</strong><small>Featured field discovery · Full source-checked lesson in preparation</small></li>
+          <li data-realm-query="dew web spiders nature observation photography"><strong><a href="#library-dew-web">Dew Web</a></strong><small>Featured field discovery · Full source-checked lesson in preparation</small></li>
           <li data-realm-query="ancient waters sturgeon horseshoe crabs sharks sea turtles living legends"><strong><a href="#legend-waters">Ancient Waters</a></strong><small>Living Legends · 3 source-linked field notes</small></li>
           <li data-realm-query="ancient earth tuatara salamanders crocodilians living legends"><strong><a href="#legend-earth">Ancient Earth</a></strong><small>Living Legends · 3 source-linked field notes</small></li>
           <li data-realm-query="dinosaurs among us birds owls ravens cassowaries"><strong><a href="#legend-birds">Dinosaurs Among Us</a></strong><small>Living Legends · 3 source-linked field notes</small></li>
           <li data-realm-query="legends beasts folklore culture myth"><strong><a href="#mythical-beasts-legends">Legends &amp; Beasts</a></strong><small>Folklore and extraordinary creatures · Enter the realm</small></li>
           <li data-realm-query="field guides plants herbs botany foraging safety"><strong><a href="#herbalist">Herbalist’s shelves</a></strong><small>Botanical research · Safety review before practical release</small></li>
-        </ul><p class="realm-empty" id="living-archive-empty" role="status" hidden>No matching titles on these first shelves yet.</p>
+        </ul>
+        <div id="living-archive-note-matches" hidden>
+          <h3 id="living-archive-note-heading">Matching field notes</h3>
+          <ul class="realm-catalog" id="living-archive-note-results" aria-labelledby="living-archive-note-heading"></ul>
+        </div>
+        <p class="realm-quiet" id="living-archive-count" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p class="realm-empty" id="living-archive-empty" hidden>No public shelf titles or field notes match. Try a different word.</p>
       </section>
       <section class="realm-alcove" id="library-about" aria-labelledby="library-about-heading"><p class="realm-feature">A library for everyone</p><h2 id="library-about-heading">May you find the knowledge you seek</h2><p>Here, natural history, practical knowledge, art, cultures, mythology and the everyday outdoors belong together. The learning paths are for curious adults and children alike.</p><p>We clearly distinguish verified evidence from identification pending, folklore, belief and original stories. Core learning remains free.</p></section>
       <section class="realm-alcove legend-reading-room" id="library-living-legends" aria-labelledby="library-legends-heading">
@@ -4839,13 +4845,15 @@ label[for]{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:no
     'r-story':'#our-story'
   };
   const hashRoute=Object.fromEntries(Object.entries(routeHash).map(([id,hash])=>[hash,id]));
+  // Public Library field notes keep a stable bookmark without changing other rooms.
+  const noteHashes=new Set([...document.querySelectorAll('.library details.legend-entry[id]')].map(note=>'#'+note.id));
   // Legacy marketplace bookmarks must not reopen the old single-store prototype.
   const emporiumPage='oaken-emporium.html';
   function openHash(){
     if(location.hash==='#the-hollow'||location.hash==='#briarbridge-market'||location.hash==='#oaken-emporium'){
       window.location.assign(emporiumPage);return;
     }
-    const id=hashRoute[location.hash];
+    const id=noteHashes.has(location.hash)?'r-library':hashRoute[location.hash];
     const el=id&&document.getElementById(id);
     if(el&&!el.checked){
       el.checked=true;
@@ -4857,6 +4865,7 @@ label[for]{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:no
       if(!el.checked)return;
       if(el.id==='r-market'){window.location.assign(emporiumPage);return;}
       const hash=routeHash[el.id];
+      if(el.id==='r-library'&&noteHashes.has(location.hash))return;
       if(hash&&location.hash!==hash) history.replaceState(null,'',hash);
     });
   });
