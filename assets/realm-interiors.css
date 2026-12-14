@@ -121,6 +121,11 @@
 .realm-catalog li{padding:12px 14px;border:1px solid rgba(141,185,149,.28);border-radius:11px;background:rgba(7,21,24,.75)}
 .realm-catalog li[hidden]{display:none}
 .realm-catalog strong{color:#f6e5ba}
+.library .realm-catalog a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
+.library .realm-catalog a:hover{color:#fff1c9}
+.library .realm-catalog a:focus-visible{outline:3px solid #ffe2a0;outline-offset:4px;border-radius:2px}
+.library #living-archive-note-heading{margin:18px 0 0;color:#f6e5ba;font-size:1rem}
+.library #living-archive-count:empty{margin:0}
 .realm-catalog small{display:block;margin-top:5px;color:#c1d4ce;font:500 .79rem/1.45 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .realm-empty{display:none;color:#f2dba6!important;font-weight:700!important}
 .realm-empty:not([hidden]){display:block}
