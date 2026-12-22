@@ -45,3 +45,76 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
 })();
+
+/* Progressive entrance handoff. Preserve the existing radio/hash routing and
+   media controller: reveal the Forest through its existing dark background. */
+(function(){
+  'use strict';
+  function init(){
+    var gate=document.querySelector('.gate-video-current');
+    var gateVideo=document.getElementById('tePage1Video');
+    var forestVideo=document.getElementById('tePage2Video');
+    var radios=Array.from(document.querySelectorAll('input.state[name="r"]'));
+    if(!gate||!gateVideo||!forestVideo||!radios.length)return;
+    var motion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
+    var timer=null;
+    function active(){
+      var checked=radios.find(function(r){return r.checked});
+      return checked?checked.id:null;
+    }
+    var previous=active();
+    // A sole <source> can fail without emitting an error on its parent video.
+    // Keep the pre-existing error routes available even in that browser case.
+    var failed=new Set();
+    function checkFailure(video){
+      if(!failed.has(video)&&!video.error&&video.networkState!==3)return false;
+      var id=video===gateVideo?'r-gate':'r-walk';
+      if(active()===id){
+        window.setTimeout(function(){
+          if(active()!==id)return;
+          var target=document.getElementById(id==='r-gate'?'r-walk':'r-hub');
+          target.checked=true;
+          target.dispatchEvent(new Event('change',{bubbles:true}));
+        },0);
+      }
+      return true;
+    }
+    [gateVideo,forestVideo].forEach(function(video){
+      video.querySelectorAll('source').forEach(function(source){
+        source.addEventListener('error',function(){failed.add(video);checkFailure(video)});
+      });
+      checkFailure(video);
+    });
+    var forest=document.querySelector('.walk-video-current');
+    if(!forest)return;
+    function clear(){
+      window.clearTimeout(timer);
+      timer=null;
+      forest.classList.remove('forest-handoff');
+    }
+    function onRoute(){
+      var next=active(), from=previous;
+      if(next===from)return;
+      previous=next;
+      clear();
+      if(next==='r-gate'&&checkFailure(gateVideo))return;
+      if(next==='r-walk'&&checkFailure(forestVideo))return;
+      if(from!=='r-gate'||next!=='r-walk'||document.hidden||
+         (motion&&motion.matches)||forestVideo.error)return;
+      forest.classList.add('forest-handoff');
+      timer=window.setTimeout(clear,1200);
+    }
+    forest.addEventListener('animationend',function(event){
+      if(event.target===forest&&event.animationName==='teForestReveal')clear();
+    });
+    radios.forEach(function(r){r.addEventListener('change',onRoute);});
+    document.addEventListener('visibilitychange',function(){if(document.hidden)clear()});
+    if(motion){
+      var cancelForMotion=function(){if(motion.matches)clear()};
+      if(typeof motion.addEventListener==='function')motion.addEventListener('change',cancelForMotion);
+      else if(typeof motion.addListener==='function')motion.addListener(cancelForMotion);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();

@@ -109,3 +109,19 @@ radial-gradient(ellipse at 50% 28%,#5f928280,transparent 60%),repeating-radial-g
 .photo .realm-photo-frame{position:relative;background:radial-gradient(ellipse at 46% 41%,#4c79654c,transparent 42%),linear-gradient(145deg,#1e3534,#111b25 60%,#211b22);border-color:#b49b6d;box-shadow:0 18px 25px #0009,inset 0 0 0 8px #080e11,inset 0 0 50px #1e676043}
 .photo .realm-photo-frame::before{content:"✧";display:grid;place-items:center;width:80px;height:80px;margin:auto;color:#cdded1;font:40px Georgia,serif;border:1px solid #a5d4be66;border-radius:50%;background:radial-gradient(circle,#37766566,transparent 70%);box-shadow:0 0 24px #8be7c321}
 .photo .realm-photo-frame strong{font-size:1.18rem}
+
+/* Gate-to-Forest handoff through the existing dark forest background.
+   Only a noninteractive veil animates; the approved video stays unchanged. */
+#r-walk:checked~.walk.forest-handoff::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:5;
+  background:#050905;
+  pointer-events:none;
+  animation:teForestReveal 780ms ease-out both;
+}
+@keyframes teForestReveal{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  #r-walk:checked~.walk.forest-handoff::after{display:none!important;animation:none!important}
+}
