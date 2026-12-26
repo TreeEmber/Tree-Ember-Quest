@@ -118,3 +118,24 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
 })();
+
+/* Animate only the existing Oaken doorway; all other destinations remain untouched. */
+(function(){
+  function init(){
+    const link=document.querySelector('.hub a.h-market'),frame=document.querySelector('.hub .hub-frame'),hub=document.querySelector('.hub');
+    if(!link||!frame||!hub)return;
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let leaving=false,timer=0;
+    function clear(){clearTimeout(timer);leaving=false;frame.classList.remove('oaken-approach');hub.classList.remove('oaken-leaving')}
+    link.addEventListener('click',event=>{
+      if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||reduced.matches)return;
+      event.preventDefault();if(leaving)return;leaving=true;
+      hub.classList.add('oaken-leaving');frame.classList.add('oaken-approach');
+      timer=setTimeout(()=>location.assign(link.href),780);
+    });
+    document.querySelectorAll('input.state[name="r"]').forEach(el=>el.addEventListener('change',()=>{if(el.checked&&el.id!=='r-hub')clear()}));
+    window.addEventListener('pageshow',clear);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&leaving)clear()});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();

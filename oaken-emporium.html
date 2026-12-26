@@ -1,74 +1,201 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#081420"><meta name="description" content="The Oaken Emporium is Tree & Ember's enchanted woodland marketplace for independent makers, including Briarbridge Market and Artistic Visions.">
-<title>The Oaken Emporium | Tree & Ember</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Oaken Emporium | Tree &amp; Ember</title><meta name="description" content="Private immersive journey design review using the original Tree & Ember artwork."><meta name="theme-color" content="#08131a">
 <style>
-:root{color-scheme:dark;--gold:#ebce90;--cream:#f9ebd4;--forest:#07121b;--teal:#8ccfcd;--stroke:rgba(226,192,117,.65)}*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:Georgia,serif;color:var(--cream);background:var(--forest)}a{color:inherit}button{font:inherit}[hidden]{display:none!important}:focus-visible{outline:3px solid #ffedaa;outline-offset:3px}.skip{position:fixed;top:-100px;left:6px;background:#0b1c25;padding:10px;z-index:99}.skip:focus{top:10px}
-.site-head{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 19px max(12px,env(safe-area-inset-left));background:linear-gradient(#06101eee 0%,#06101ebb 72%,transparent)}.return{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--stroke);border-radius:60px;background:#06101ecb;font:650 .76rem/1.3 system-ui,sans-serif;padding:10px 13px;min-height:44px;text-decoration:none}.site-name{font:650 clamp(.85rem,2vw,1.2rem)/1.2 Georgia,serif;color:#ffe6b0;text-align:center;text-shadow:0 1px 4px #000}.private{font:500 .7rem/1.3 system-ui,sans-serif;color:#e0d0bf;text-align:right}
-.market-scene{height:100dvh;width:100%;overflow:hidden;position:relative;background:radial-gradient(#24405b,#08141d 70%)}.scene-frame{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;overflow:hidden}.forest-art{position:relative;width:min(100%,calc(100dvh * 1.776833));aspect-ratio:1672/941;flex:0 0 auto;max-width:none}.scene-frame.panorama{justify-content:flex-start;align-items:flex-start;overflow:auto;scrollbar-width:thin}.scene-frame.panorama .forest-art{width:max(125%,calc(100dvh * 1.776833))}.forest-art img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}.market-scene::after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(180deg,#02091577,transparent 20% 68%,#020815b8)}
-.market-sign{position:absolute;z-index:6;top:18%;left:50%;transform:translate(-50%,-50%);width:35%;min-height:13%;padding:8px 10px;border:2px solid #c3a26d;border-radius:46% 46% 14% 14%/38% 38% 12% 12%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 50% 0%,#584234f1,#211d26f8 80%);box-shadow:0 5px 15px #000a,inset 0 0 0 2px #2f261e;text-align:center;text-shadow:0 2px 3px #000,0 0 9px #000;pointer-events:none}.market-sign::before,.market-sign::after{content:"";position:absolute;top:-15%;height:18%;border-left:2px solid #aa936a}.market-sign::before{left:18%}.market-sign::after{right:18%}.market-sign strong{font-variant:small-caps;font-size:clamp(1.25rem,2.9vw,3rem);line-height:.97;letter-spacing:.045em;color:#fff0c5}.market-sign small{font:650 clamp(.52rem,.8vw,.77rem)/1.25 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#cde1cb;margin-top:4px}
-.shop-sign{position:absolute;z-index:7;transform:translate(-50%,-50%);width:16.6%;min-height:12%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.08;font-variant:small-caps;color:#fce4b6;background:radial-gradient(ellipse at 50% 0%,#61432de8,#291922f4 84%);border:2px ridge #c99f65;border-radius:42% 42% 18% 18%/35% 35% 15% 15%;box-shadow:0 4px 18px #000b;text-shadow:0 2px 3px #000;padding:7px 10px;text-decoration:none;font-size:clamp(.93rem,1.7vw,1.75rem);font-weight:700}.shop-sign:hover,.shop-sign:focus-visible{box-shadow:0 0 18px #ffcd74cf,0 3px 8px #000b}.briar{top:33%;left:20.2%}.artistic{top:38%;left:85.5%}
-.controls{z-index:14;position:absolute;right:max(10px,env(safe-area-inset-right));top:calc(83px + env(safe-area-inset-top))}.control{min-height:44px;border:1px solid var(--stroke);border-radius:45px;background:#0a1826e9;color:var(--cream);padding:9px 13px;font:650 .75rem/1.3 system-ui,sans-serif;cursor:pointer}.tip{z-index:10;position:absolute;bottom:calc(88px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,700px);margin:0;background:#08121cb9;padding:7px 13px;border-radius:24px;text-align:center;font:500 .73rem/1.4 system-ui,sans-serif;text-shadow:0 1px 5px #000}.scene-nav{position:absolute;z-index:12;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(95%,680px);padding:5px;display:flex;gap:3px;justify-content:center;align-items:center;border:1px solid var(--stroke);border-radius:18px;background:#08111fec;backdrop-filter:blur(8px)}.scene-nav a{flex:1;min-height:48px;padding:9px 5px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;font:700 clamp(.65rem,1.6vw,.85rem)/1.18 system-ui,sans-serif;border-radius:11px}.scene-nav a:hover,.scene-nav a:focus-visible{background:#37505299}
-.sheet{position:fixed;z-index:50;inset:0;padding:clamp(15px,5vw,40px);overflow-y:auto;display:none;align-items:center;justify-content:center;background:#010713e8;backdrop-filter:blur(10px)}.sheet:target{display:flex}.sheet-panel{width:min(100%,720px);max-height:94dvh;overflow:auto;padding:clamp(20px,4vw,33px);border:1px solid var(--stroke);border-radius:25px;background:linear-gradient(145deg,#172a36,#141827 65%,#14241e);box-shadow:0 20px 60px #000c}.sheet-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.eyebrow{color:#c7d8bd;font:700 .75rem/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin:0}.close{display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px;border:1px solid var(--stroke);border-radius:50%;background:#101b26;text-decoration:none;font:700 1.2rem system-ui,sans-serif}.sheet h2{font:400 clamp(2rem,5vw,3.2rem)/1.1 Georgia,serif;color:#ffe5b5;margin:10px 0 14px}.sheet h3{font-size:1.3rem;margin:10px 0}.sheet p,.sheet li{font:400 .95rem/1.6 system-ui,sans-serif;color:#e4e4dc}.directory{display:grid;gap:14px}.directory-item{padding:16px;border-radius:15px;border:1px solid #b9a17286;background:#0b1925e3}.directory-item p{margin:6px 0 11px}.entry{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;min-height:44px;border:1px solid var(--stroke);border-radius:40px;background:#314b4be8;text-decoration:none;font:700 .82rem system-ui,sans-serif}.note{font-size:.81rem!important;color:#d4c6b5!important}
-@media (max-width:620px),(max-aspect-ratio:5/6){.scene-frame.panorama{justify-content:flex-start;align-items:center;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:thin}.scene-frame.panorama .forest-art{width:max(100%,calc(100dvh * 1.776833))}.scene-frame:not(.panorama) .forest-art{width:100%;max-width:100%}.scene-frame:not(.panorama) .shop-sign{display:none}.scene-frame:not(.panorama) .market-sign{width:39%}.shop-sign{min-height:11%;width:17%;font-size:clamp(1rem,2.5vw,1.6rem)}.market-sign{width:34%}.market-sign strong{font-size:clamp(1.6rem,3vw,2.5rem)}.scene-nav{width:calc(100% - 12px)}.scene-nav a{font-size:.68rem;padding:6px 3px}.tip{bottom:calc(80px + env(safe-area-inset-bottom));font-size:.68rem}.controls{top:auto;right:auto;left:50%;bottom:calc(148px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100% - 24px)}.control{white-space:nowrap}}@media(max-width:390px){.site-head{gap:5px}.return{font-size:.68rem;padding:8px}.site-name{font-size:.82rem}.private{display:none}.tip{font-size:.64rem}.market-sign strong{font-size:1.55rem}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-/* Approved living-tree palette: restrained teal light and amber glow, not extra lanterns. */
-.market-scene::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.44;
- background:radial-gradient(ellipse at 29% 36%,rgba(133,205,150,.10),transparent 25%),
- radial-gradient(ellipse at 70% 58%,rgba(90,206,196,.12),transparent 27%),
- radial-gradient(ellipse at 51% 19%,rgba(230,194,116,.08),transparent 30%);
- animation:emporiumLight 14s ease-in-out infinite alternate}
-@keyframes emporiumLight{from{opacity:.28}to{opacity:.53}}
-@media(prefers-reduced-motion:reduce){.market-scene::before{animation:none!important;opacity:.37}}
-</style>
-<script defer>
-window.addEventListener('DOMContentLoaded',()=>{
- const scene=document.getElementById('scene'),toggle=document.getElementById('toggle-view'),media=matchMedia('(max-width:620px),(max-aspect-ratio:5/6)');
- let pending=0;
- function sync(immersive){
-  if(pending){cancelAnimationFrame(pending);pending=0;}
-  scene.classList.toggle('panorama',immersive);
-  toggle.textContent=immersive?'Show entire village':'Explore closer';
-  toggle.setAttribute('aria-pressed',String(immersive));
-  if(immersive){
-   pending=requestAnimationFrame(()=>{
-    pending=0;
-    if(!scene.classList.contains('panorama'))return;
-    scene.scrollLeft=Math.max(0,(scene.scrollWidth-scene.clientWidth)/2);
-    scene.scrollTop=media.matches?0:Math.max(0,(scene.scrollHeight-scene.clientHeight)/2);
-   });
-  }else{scene.scrollLeft=0;scene.scrollTop=0;}
- }
- sync(media.matches);
- media.addEventListener('change',()=>sync(media.matches));
- toggle.addEventListener('click',()=>sync(!scene.classList.contains('panorama')));
- scene.addEventListener('keydown',e=>{
-  if(e.target!==scene||!scene.classList.contains('panorama'))return;
-  const delta={ArrowLeft:[-240,0],ArrowRight:[240,0],ArrowUp:[0,-240],ArrowDown:[0,240]}[e.key];
-  if(!delta||(media.matches&&delta[1]))return;
-  if((delta[0]&&scene.scrollWidth<=scene.clientWidth)||(delta[1]&&scene.scrollHeight<=scene.clientHeight))return;
-  e.preventDefault();scene.scrollBy({left:delta[0],top:delta[1],behavior:'instant'});
- });
-});
-</script>
-</head><body>
-<a class="skip" href="#nav">Skip to stalls</a>
-<header class="site-head"><a class="return" href="./#portal-hub" aria-label="Return to Tree and Ember Portal Hub">← Tree &amp; Ember Hub</a><span class="site-name">The Oaken Emporium</span><span class="private">Marketplace preview · No sales</span></header>
-<main class="market-scene" aria-label="The Oaken Emporium marketplace landing">
- <div class="scene-frame" id="scene" tabindex="0" aria-label="Panorama of an enchanted village of tree-built shops; scroll or use arrow keys in closer view">
-  <div class="forest-art"><img src="assets/oaken-emporium-tree-shops.webp" alt="Twilight woodland village with shops built into living trees, amber windows, a small mossy bridge, violet accents and a white swan in the stream" width="1672" height="941" fetchpriority="high">
-   <div class="market-sign" aria-hidden="true"><strong>The Oaken<br>Emporium</strong><small>Woodland marketplace</small></div>
-   <a class="shop-sign briar" href="#briarbridge" aria-label="Enter Briarbridge Market, Tree & Ember's individual store">Briarbridge<br>Market</a>
-   <a class="shop-sign artistic" href="#artistic" aria-label="Enter Artistic Visions, an independently owned maker stall">Artistic<br>Visions</a>
+:root{color-scheme:dark;--gold:#efd39b;--muted:#d7cbb9;--ink:#07131b;--glow:#e8c17e;--ease:cubic-bezier(.2,.72,.18,1);--timeline:1.32s}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#050e14;color:#fff1d9;font-family:Georgia,serif}a{color:inherit}button,a{touch-action:manipulation}button{font:inherit}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffdf91;outline-offset:3px}button:disabled{opacity:.6}[hidden]{display:none!important}
+.skip{position:absolute;top:-90px;left:10px;z-index:70;background:#0d2023;padding:12px;border-radius:8px}.skip:focus{top:10px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#world{position:relative;width:100%;height:100dvh;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#25392f,#061018 70%)}.scene{position:absolute;inset:0;overflow:hidden}.scene::after{content:"";position:absolute;z-index:4;inset:0;pointer-events:none;background:linear-gradient(180deg,#050d14ae,transparent 22% 69%,#050c14be)}
+#hub{display:grid;place-items:center}.hub-wrap{position:relative;height:min(100dvh,calc(100vw * 910 / 512));width:auto;aspect-ratio:512/910;max-width:100%;transform-origin:80% 39%;transition:transform var(--timeline) var(--ease),filter var(--timeline) var(--ease);will-change:transform}.hub-wrap img,.hub-wrap video{display:block;width:100%;height:100%;object-fit:contain}.hub-wrap video{position:absolute;inset:0;pointer-events:none}.hub-door{position:absolute;z-index:7;left:61%;top:26%;width:38%;height:25%;border-radius:16%;display:grid;place-items:end center;text-decoration:none;border:1px solid transparent;transition:box-shadow .35s,border-color .35s}
+.hub-door:hover,.hub-door:focus-visible{border-color:#bdeab8;box-shadow:inset 0 0 25px #ffd99651,0 0 23px #c3f0b156}.door-beacon{width:13px;height:13px;border:1px solid #ffe6a3;border-radius:50%;background:#ffed9d;box-shadow:0 0 17px 5px #e7bc64a0;margin-bottom:8%;animation:breath 2.9s ease-in-out infinite}
+@keyframes breath{50%{opacity:.45;transform:scale(.8)}}#hub.depart .hub-wrap{transform:scale(2.65);filter:brightness(.6)}
+.view{position:absolute;inset:0;overflow:hidden;touch-action:pinch-zoom;overscroll-behavior:contain;cursor:grab}.view.dragging{cursor:grabbing}.land{position:absolute;left:0;top:0;width:1672px;height:941px;transform-origin:0 0;will-change:transform;transition:transform var(--timeline) var(--ease)}.land img{display:block;width:100%;height:100%;user-select:none;pointer-events:none}.view.dragging .land,.view.instant .land{transition:none}
+.village-door{position:absolute;left:13%;top:31%;width:21%;height:39%;z-index:6;display:flex;align-items:flex-start;justify-content:center;color:#ffedc8;text-decoration:none;border-radius:28% 28% 10% 10%;padding-top:1%;transition:filter .3s,box-shadow .3s}.village-door span,.artistic-label{border:1px solid #bb9b62;border-radius:40% 40% 12% 12% / 34% 34% 10% 10%;color:#ffe8b8;min-width:146px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#62472fe8,#241d24ed);font-weight:700;font-size:clamp(17px,1.6vw,26px);padding:12px 18px;line-height:1.1;text-shadow:0 2px 4px #000;box-shadow:0 3px 12px #000b}.village-door:hover,.village-door:focus-visible{box-shadow:inset 0 0 35px #ffd18375,0 0 20px #e7c08155}.artistic-label{position:absolute;left:85.5%;top:38%;transform:translate(-50%,-50%);pointer-events:none}
+.atmosphere{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 25% 42%,#f1c37411,transparent 30%),radial-gradient(ellipse at 77% 70%,#82e6d813,transparent 33%);z-index:3;animation:ambient 10s ease-in-out infinite alternate}@keyframes ambient{to{opacity:.3}}
+.veil{position:absolute;inset:0;z-index:35;background:radial-gradient(ellipse at 62% 44%,#1c382e,#09131b 76%);opacity:0;pointer-events:none;transition:opacity .58s ease}.veil.closed{opacity:1;pointer-events:auto}.topbar{position:absolute;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(12px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 12px max(18px,env(safe-area-inset-left));pointer-events:none;text-shadow:0 2px 12px #000}.topbar h1{font-weight:400;font-size:clamp(1.15rem,2.8vw,2rem);margin:3px 0;color:#ffedc6}.eyebrow{font:650 12px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e3cb99;margin:0}.small,.controls button,.minor-row a,.action{pointer-events:auto;min-height:44px;border:1px solid #b89768a0;border-radius:36px;background:#0b1b23eb;color:#ffebc2;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:10px 15px;cursor:pointer;font:650 14px/1.35 system-ui,sans-serif;white-space:normal;text-align:center;box-shadow:0 3px 14px #0007}.small:hover,.controls button:hover,.minor-row a:hover,.action:hover{background:#253e3b;border-color:#ffdc9b}
+.controls{position:absolute;z-index:22;left:50%;bottom:calc(31px + env(safe-area-inset-bottom));width:min(100% - 28px,440px);transform:translateX(-50%);pointer-events:none}.control-card{background:linear-gradient(145deg,#061621e8,#111f24eb);border:1px solid #ac96677a;border-radius:17px;padding:10px 13px;box-shadow:0 6px 22px #0009;text-align:center;pointer-events:auto}.control-card p{color:#e9d9bd;margin:0 0 9px;font:500 13px/1.4 system-ui,sans-serif}.action{background:linear-gradient(#31463f,#192d2b);border-color:#c2a16b;min-height:46px}.control-row,.minor-row{display:flex;align-items:center;gap:7px;justify-content:center}.control-row button{font-size:25px;padding:3px 13px;min-width:44px}.control-row .action{flex:1}.minor-row{margin-top:7px}.minor-row button,.minor-row a{flex:1;font-size:12.5px;min-height:44px;padding:7px}.review-label{position:absolute;bottom:calc(6px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:23;color:#e7d8c5;background:#0b1821cc;padding:3px 10px;border-radius:20px;font:650 10px/1.2 system-ui,sans-serif;letter-spacing:.12em;white-space:nowrap;pointer-events:none}
+.threshold{position:absolute;z-index:19;right:clamp(18px,6vw,100px);bottom:clamp(60px,15vh,190px);width:min(370px,38%);padding:24px 26px;background:linear-gradient(145deg,#0a1925ec,#171f28f8);border:1px solid #bea373aa;border-radius:15px;box-shadow:0 16px 54px #000b;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}.threshold.arrived{opacity:1;transform:translateY(0)}.threshold h2{font-size:clamp(1.5rem,3vw,2.4rem);margin:6px 0 12px;color:#ffe4ae;font-weight:400}.threshold p:not(.eyebrow){font:400 16px/1.45 system-ui,sans-serif;margin:0 0 14px}.threshold .quiet{color:#d8c9ad;font-size:14px!important}
+#world:is([data-state="briarbridge"],[data-state="artistic"]) .controls{visibility:hidden}#world:is([data-state="briarbridge"],[data-state="artistic"]) .view{cursor:default}#world:is([data-state="briarbridge"],[data-state="artistic"]) .village-door{pointer-events:none}
+@media(max-width:620px){.topbar{padding-left:12px;padding-right:12px}.small{font-size:12px;padding:6px 10px}.hub-wrap{max-height:calc(100dvh - 105px);height:auto;width:min(100vw,calc((100dvh - 105px) * 512 / 910));margin-top:-35px}.controls{bottom:calc(28px + env(safe-area-inset-bottom))}.control-card{padding:8px 10px}.threshold{left:12px;right:12px;width:auto;bottom:calc(34px + env(safe-area-inset-bottom));padding:15px 19px}.threshold p:not(.eyebrow){font-size:14px;margin-bottom:9px}.threshold h2{font-size:1.5rem;margin:4px 0 7px}.threshold .action{width:100%}.village-door span,.artistic-label{font-size:22px}}
+@media(max-height:530px){.site-name{font-size:15px}.controls{left:auto;right:10px;width:min(335px,48vw);transform:none;bottom:25px}.control-card p{display:none}.minor-row{gap:5px}.minor-row a,.minor-row button{font-size:11px}.threshold{bottom:26px;max-height:calc(100dvh - 100px);overflow:auto;width:min(300px,43%);left:auto;right:12px;padding:14px}.threshold p:not(.eyebrow){font-size:13px}.hub-wrap{margin:0;height:100dvh;width:auto;max-height:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hub-wrap video{display:none}}.motion-off *, .motion-off *::before,.motion-off *::after{animation:none!important;transition:none!important}.motion-off .hub-wrap video{display:none}
+
+.path-guide{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 1px 8px;color:#ffe1a2;font:650 11.5px/1.2 system-ui,sans-serif}.path-guide span:first-child,.path-guide span:last-child{white-space:nowrap;transition:opacity .2s}.path-guide .at-edge{opacity:.32}.path-track{position:relative;height:4px;flex:1;min-width:20px;border-radius:12px;background:#aa977b4a;overflow:hidden}.path-track i{position:absolute;width:24%;height:100%;left:38%;border-radius:12px;background:#ffe0a6;box-shadow:0 0 8px #ddbc82;transition:left .15s}.path-guide.no-scroll{opacity:.7}.path-guide.no-scroll .path-track i{width:100%;left:0!important;background:#b4c4a4}@media(max-height:530px){.path-guide{margin-bottom:4px}.control-card p{display:block!important;font-size:11px;margin-bottom:4px}}
+
+.artistic-door{left:80%;top:35%;width:19%;height:34%}.artistic-door span{min-width:142px}.threshold.artistic-shop:not([hidden]){right:auto;left:clamp(18px,6vw,100px)}@media(max-width:620px){.threshold.artistic-shop:not([hidden]){left:12px;right:12px}}@media(max-height:530px){.threshold.artistic-shop:not([hidden]){left:12px;right:auto}}
+
+.canvas{position:relative;width:100%;height:100%;overflow:visible}
+.view.native-scroll{overflow-x:auto;overflow-y:hidden;touch-action:pan-x pinch-zoom;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#d4b780 #0b1b23;cursor:ew-resize}
+.native-scroll .canvas{overflow:hidden}
+.native-scroll .land{transition:none!important;will-change:auto}
+.path-range{appearance:none;-webkit-appearance:none;flex:1;min-width:35px;max-width:100%;margin:0;background:transparent;cursor:ew-resize;height:24px;touch-action:pan-y;accent-color:#ffdfa2}
+.path-range::-webkit-slider-runnable-track{height:4px;background:#a391764f;border-radius:8px}
+.path-range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:16px;background:#ffe0a6;border:1px solid #91734a;border-radius:8px;margin-top:-6px;box-shadow:0 0 6px #d4b77c65}
+.path-range::-moz-range-track{height:4px;background:#a391764f;border-radius:8px}
+.path-range::-moz-range-thumb{width:20px;height:16px;background:#ffe0a6;border:1px solid #91734a;border-radius:8px}
+.path-range:disabled{opacity:.45;cursor:default}
+
+.sheet{position:fixed;z-index:50;inset:0;padding:clamp(15px,5vw,40px);overflow-y:auto;display:none;align-items:center;justify-content:center;background:#010713e8;backdrop-filter:blur(10px)}.sheet:target{display:flex}.sheet-panel{width:min(100%,720px);max-height:94dvh;overflow:auto;padding:clamp(20px,4vw,33px);border:1px solid var(--stroke);border-radius:25px;background:linear-gradient(145deg,#172a36,#141827 65%,#14241e);box-shadow:0 20px 60px #000c}.sheet-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.eyebrow{color:#c7d8bd;font:700 .75rem/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin:0}.sheet .close{display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px;border:1px solid var(--stroke);border-radius:50%;background:#101b26;text-decoration:none;font:700 1.2rem system-ui,sans-serif}.sheet h2{font:400 clamp(2rem,5vw,3.2rem)/1.1 Georgia,serif;color:#ffe5b5;margin:10px 0 14px}.sheet h3{font-size:1.3rem;margin:10px 0}.sheet p,.sheet li{font:400 .95rem/1.6 system-ui,sans-serif;color:#e4e4dc}.directory{display:grid;gap:14px}.directory-item{padding:16px;border-radius:15px;border:1px solid #b9a17286;background:#0b1925e3}.directory-item p{margin:6px 0 11px}.sheet .entry{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;min-height:44px;border:1px solid var(--stroke);border-radius:40px;background:#314b4be8;text-decoration:none;font:700 .82rem system-ui,sans-serif}.sheet .note{font-size:.81rem!important;color:#d4c6b5!important}
+
+.site-directory{display:flex;gap:5px;pointer-events:auto;align-items:center}.site-directory a{display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;border:1px solid #b8976870;border-radius:28px;text-decoration:none;background:#0b1b23d9;color:#ffebc2;font:600 12px/1.2 system-ui,sans-serif;text-shadow:none}.site-directory a:hover,.site-directory a:focus-visible{background:#253e3b;border-color:#ffdc9b}.sheet{z-index:50}.sheet .eyebrow{font:650 .75rem/1.4 system-ui,sans-serif}.sheet .close{min-width:44px}.sheet p.note{font-size:14px!important}@media(max-width:380px){.site-directory a{font-size:11px;padding:5px 8px}.topbar h1{font-size:1.05rem}}
+
+</style></head>
+<body>
+<a class="skip" href="#journey-controls">Skip to journey controls</a>
+<main id="world" aria-label="Tree and Ember journey">
+ <section id="village" class="scene" aria-label="The Oaken Emporium woodland village">
+  <div id="view" class="view" tabindex="0" aria-label="Look around the village with your scroll wheel, trackpad, swipe or arrow keys">
+   <div id="canvas" class="canvas"><div id="land" class="land forest-art">
+    <img src="assets/oaken-emporium-tree-shops.webp" width="1672" height="941" alt="Original twilight woodland village, a stone path winding among tree shops and lanterns beside a stream" draggable="false">
+    <a href="#briarbridge" id="briar-door" class="village-door" draggable="false" aria-label="Walk to Briarbridge Market"><span>Briarbridge Market</span></a>
+    <a href="#artistic" id="artistic-door" class="village-door artistic-door" draggable="false" aria-label="Walk to Artistic Visions"><span>Artistic Visions</span></a>
+   </div></div>
+  </div>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <aside id="threshold" class="threshold" hidden aria-label="Store doorway">
+   <section id="briarbridge" aria-labelledby="briarbridge-title" hidden>
+    <p class="eyebrow">At the doorway</p><h2 id="briarbridge-title" tabindex="-1">Briarbridge Market</h2>
+    <p>Tree &amp; Ember's own handmade creations, nature-inspired goods, decorative curiosities and original photography.</p>
+    <p class="quiet">Product photography, confirmed inventory and purchasing links are being prepared. There is no checkout on this preview.</p>
+    <a href="#village" class="action close" data-leave-shop>Step back onto the path</a>
+   </section>
+   <section id="artistic" aria-labelledby="artistic-title" hidden>
+    <p class="eyebrow">At the doorway</p><h2 id="artistic-title" tabindex="-1">Artistic Visions</h2>
+    <p>Independent handcrafted crochet, sewn creations, paintings and resin art.</p>
+    <p class="quiet">Their own verified purchasing link will be added when confirmed. No inventory or sales are represented here.</p>
+    <a href="#village" class="action close" data-leave-shop>Step back onto the path</a>
+   </section>
+  </aside>
+ </section>
+ <div id="veil" class="veil" aria-hidden="true"></div>
+ <header class="topbar">
+  <div><span class="eyebrow">Tree &amp; Ember</span><h1 class="market-sign" id="place" aria-live="polite">The Oaken Emporium</h1><nav class="site-directory" aria-label="Marketplace directory"><a href="#all-stalls">All stalls</a><a href="#request">Request a stall</a></nav></div>
+  <button id="motion" class="small" aria-pressed="false">Motion on</button>
+ </header>
+ <div id="journey-controls" tabindex="-1" class="controls">
+  <div id="village-controls" class="control-card">
+   <p>More shops along the path. Scroll or swipe to discover them.</p>
+   <div class="path-guide"><span id="direction-left">‹ More stalls</span><input id="path-thumb" class="path-range" type="range" min="0" max="100" value="50" step="1" aria-label="Move along the village path"><span id="direction-right">More stalls ›</span></div><div class="control-row"><button id="look-left" aria-label="Look left">‹</button><a href="#briarbridge" id="walk" class="action">Walk to Briarbridge</a><button id="look-right" aria-label="Look right">›</button></div>
+   <div class="minor-row"><button id="overview" aria-pressed="false">View whole village</button><a href="./#portal-hub" id="return-hub">Return to the Hub</a></div>
   </div>
  </div>
- <div class="controls"><button class="control" id="toggle-view" type="button" aria-controls="scene" aria-pressed="false">Explore closer</button></div>
- <p class="tip">Choose a named shop built into the trees, or open the directory below. Other stalls are added only when their owners are approved.</p>
- <nav class="scene-nav" id="nav" aria-label="Marketplace navigation"><a href="#all-stalls">All stalls</a><a href="#briarbridge">Briarbridge Market</a><a href="#artistic">Artistic Visions</a><a href="#request">Request a stall</a></nav>
-</main>
+ <div class="review-label">MARKETPLACE PREVIEW · NO SALES</div>
+ <div id="status" class="sr-only" role="status" aria-live="polite"></div>
 <section class="sheet" id="all-stalls" aria-labelledby="directory-title"><div class="sheet-panel"><div class="sheet-top"><p class="eyebrow">The Oaken Emporium · Independent makers</p><a class="close" href="#nav" aria-label="Close directory">×</a></div><h2 id="directory-title">Discover the stalls</h2><div class="directory"><article class="directory-item"><h3>Briarbridge Market</h3><p>Tree & Ember's individual shop: handmade creations, nature-inspired goods, curiosities and original photography.</p><a class="entry" href="#briarbridge">Enter this store</a></article><article class="directory-item"><h3>Artistic Visions</h3><p>An independently owned business featuring crochet, sewing, original paintings and resin creations.</p><a class="entry" href="#artistic">Enter this store</a></article></div><p class="note">This is a browse-only marketplace opening preview, not an active shop checkout.</p></div></section>
-<section class="sheet" id="briarbridge" aria-labelledby="briarbridge-title"><div class="sheet-panel"><div class="sheet-top"><p class="eyebrow">An individual store at The Oaken Emporium</p><a class="close" href="#nav" aria-label="Return to marketplace">×</a></div><h2 id="briarbridge-title">Briarbridge Market</h2><p>Tree & Ember's own handmade creations, nature-inspired goods, decorative curiosities and original photography.</p><p class="note">Product photography, confirmed inventory and purchasing links are being prepared. There is no checkout on this preview.</p><a href="#all-stalls" class="entry">Explore other stalls</a></div></section>
-<section class="sheet" id="artistic" aria-labelledby="artistic-title"><div class="sheet-panel"><div class="sheet-top"><p class="eyebrow">Independent maker at The Oaken Emporium</p><a class="close" href="#nav" aria-label="Return to marketplace">×</a></div><h2 id="artistic-title">Artistic Visions</h2><p>Independent handcrafted crochet, sewn creations, paintings and resin art.</p><p class="note">Their own verified purchasing link will be added when confirmed. No inventory or sales are represented here.</p><a href="#all-stalls" class="entry">Explore other stalls</a></div></section>
 <section class="sheet" id="request" aria-labelledby="request-title"><div class="sheet-panel"><div class="sheet-top"><p class="eyebrow">Future makers</p><a class="close" href="#nav" aria-label="Return to marketplace">×</a></div><h2 id="request-title">Request a stall</h2><p>We're preparing a secure application and approval process for independent makers. Applications are not open yet, and this preview does not collect personal information.</p><a href="#all-stalls" class="entry">Browse stalls instead</a></div></section>
-</body></html>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id),world=$('world'),village=$('village'),view=$('view'),canvas=$('canvas'),land=$('land'),threshold=$('threshold'),veil=$('veil'),media=matchMedia('(prefers-reduced-motion: reduce)');
+const routes=new Set(['village','briarbridge','artistic']);
+const labels={village:'The Oaken Emporium',briarbridge:'Briarbridge Market',artistic:'Artistic Visions'};
+let state='village',generation=0,manualOff=false,drag=null,draggedUntil=0,overview=false,camera={x:.50,y:.57,zoom:1},saved=null,lastDoor='walk',playing=true,nativeHold=false,native=false;
+const nativeDevice=matchMedia('(max-width:700px),(any-pointer:coarse)');
+const isShop=s=>s==='briarbridge'||s==='artistic';
+const reduced=()=>manualOff||media.matches;
+const pause=ms=>new Promise(r=>setTimeout(r,reduced()?0:ms));
+const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+function dimensions(){const w=view.offsetWidth,h=view.offsetHeight;const scale=(overview?Math.min(w/1672,h/941):Math.max(w/1672*1.18,h/941))*camera.zoom;return {w,h,scale,dw:1672*scale,dh:941*scale}}
+function showPath(progress,extent){
+ const range=$('path-thumb');range.value=String(Math.round(progress*100));range.disabled=extent<1;
+ range.setAttribute('aria-valuetext',extent<1?'Whole village visible':Math.round(progress*100)+' percent along the village path');
+ $('direction-left').classList.toggle('at-edge',progress<.015||extent<1);$('direction-right').classList.toggle('at-edge',progress>.985||extent<1);range.closest('.path-guide').classList.toggle('no-scroll',extent<1);
+ if(state==='village'){const other=progress>.72&&!overview;$('walk').textContent=other?'Walk to Artistic Visions':'Walk to Briarbridge';$('walk').href=other?'#artistic':'#briarbridge'}
+}
+function recordCamera(){land.dataset.cameraX=camera.x.toFixed(3);land.dataset.cameraY=camera.y.toFixed(3);land.dataset.zoom=camera.zoom.toFixed(2)}
+function switchOffNative(){
+ if(!native)return;
+ const r=land.getBoundingClientRect(),v=view.getBoundingClientRect(),scale=r.width/1672;
+ native=false;view.classList.add('instant');view.classList.remove('native-scroll');view.scrollLeft=0;view.scrollTop=0;canvas.style.width='100%';canvas.style.height='100%';
+ if(scale>0)land.style.transform='translate3d('+(r.left-v.left)+'px,'+(r.top-v.top)+'px,0) scale('+scale+')';
+ void land.offsetWidth;view.classList.remove('instant');
+}
+function cameraLayout(){
+ const {w,h,scale,dw,dh}=dimensions();if(!w||!h)return;
+ const x=dw<=w?(w-dw)/2:clamp(w*.5-camera.x*dw,w-dw,0);
+ const y=dh<=h?(h-dh)/2:clamp(h*(isShop(state)&&w<620?.34:.48)-camera.y*dh,h-dh,0);
+ const shouldNative=state==='village'&&!overview&&!nativeHold&&nativeDevice.matches;
+ if(shouldNative){
+   native=true;view.classList.add('native-scroll');canvas.style.width=Math.ceil(Math.max(w,dw))+'px';canvas.style.height=Math.ceil(Math.max(h,dh))+'px';
+   land.style.transform='translate3d('+(dw<w?(w-dw)/2:0)+'px,'+(dh<h?(h-dh)/2:y)+'px,0) scale('+scale+')';
+   // Real native scroll surface: one finger swipe uses browser momentum, no pointer capture or animation.
+   view.scrollLeft=clamp(-x,0,Math.max(0,dw-w));view.scrollTop=0;recordCamera();showPath(Math.max(0,dw-w)>1?clamp(view.scrollLeft/(dw-w),0,1):.5,Math.max(0,dw-w));
+ }else{
+   switchOffNative();canvas.style.width='100%';canvas.style.height='100%';
+   land.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+scale+')';recordCamera();
+   const extent=Math.max(0,dw-w);showPath(extent>1?clamp(-x/extent,0,1):.5,extent);
+ }
+}
+view.addEventListener('scroll',()=>{
+ if(!native||state!=='village')return;const {w,dw}=dimensions(),extent=Math.max(0,dw-w);
+ if(extent<1)return;camera.x=clamp((view.scrollLeft+w*.5)/dw,w*.5/dw,1-w*.5/dw);recordCamera();showPath(clamp(view.scrollLeft/extent,0,1),extent);
+},{passive:true});
+$('path-thumb').addEventListener('input',e=>{if(state!=='village'||overview)return;const {w,dw}=dimensions(),extent=Math.max(0,dw-w);if(extent<1)return;camera.x=(Number(e.target.value)/100*extent+w*.5)/dw;immediateCamera()});
+function immediateCamera(){view.classList.add('instant');cameraLayout();void land.offsetWidth;view.classList.remove('instant')}
+function announce(s){$('status').textContent=s}
+function motionSync(){
+ world.classList.toggle('motion-off',reduced());$('motion').setAttribute('aria-pressed',String(reduced()));$('motion').textContent=reduced()?'Motion off':'Motion on';
+
+}
+$('motion').addEventListener('click',()=>{manualOff=!reduced();if(media.matches){manualOff=false;announce('Motion remains off because your device requests reduced motion.')}motionSync()});media.addEventListener('change',motionSync);
+const valid=()=>{let r=location.hash.slice(1);return routes.has(r)?r:'village'};
+function setRoute(next,source){if(!routes.has(next)||next===valid())return;if(source)lastDoor=source;location.hash=next}
+function present(next){
+ state=next;world.dataset.state=next;$('place').textContent=labels[next];village.hidden=false;$('village-controls').hidden=next!=='village';threshold.hidden=!isShop(next);$('briarbridge').hidden=next!=='briarbridge';$('artistic').hidden=next!=='artistic';
+ $('briar-door').tabIndex=next==='village'?0:-1;$('artistic-door').tabIndex=next==='village'?0:-1;view.tabIndex=next==='village'?0:-1;motionSync();
+}
+function focusSafe(id){const e=$(id);if(e&&!e.hidden)e.focus({preventScroll:true})}
+async function travel(next,initial=false){
+ const token=++generation,from=state;if(next===state&&!initial){veil.classList.remove('closed');if(isShop(state))threshold.classList.add('arrived');nativeHold=false;if(state==='village')cameraLayout();return;}
+ if(next==='village'&&isShop(from)){
+   threshold.classList.remove('arrived');await pause(240);if(token!==generation)return;
+   nativeHold=true;present('village');if(saved){camera={...saved.camera};overview=saved.overview;}else{camera={x:.50,y:.57,zoom:1};overview=false;}
+   $('overview').setAttribute('aria-pressed',String(overview));$('overview').textContent=overview?'Return to walking view':'View whole village';cameraLayout();
+   await pause(1330);if(token===generation){nativeHold=false;cameraLayout();focusSafe(['briar-door','artistic-door'].includes(lastDoor)?lastDoor:'walk');announce('Back on the path at your previous viewpoint.')}return;
+ }
+ if(isShop(next)){
+   if(state==='village')saved={camera:{...camera},overview};nativeHold=true;
+   overview=false;threshold.classList.remove('arrived');present(next);threshold.classList.toggle('artistic-shop',next==='artistic');camera={x:next==='artistic'?.86:.22,y:.53,zoom:innerWidth<620?1.24:1.55};cameraLayout();
+   await pause(1330);if(token!==generation)return;threshold.classList.add('arrived');focusSafe(next==='artistic'?'artistic-title':'briarbridge-title');announce('You have arrived at the '+labels[next]+' doorway. The interior is not yet open.');return;
+ }
+}
+function walking(){if(overview){overview=false;$('overview').setAttribute('aria-pressed','false');$('overview').textContent='View whole village'}}
+function position(x,y){const {w,h,dw,dh}=dimensions(),cx=w*.5,cy=h*.48;camera.x=dw<=w?.5:clamp(x,cx/dw,1-(w-cx)/dw);camera.y=dh<=h?.48:clamp(y,cy/dh,1-(h-cy)/dh)}
+function look(dx,dy,instant=false){if(state!=='village')return;walking();position(camera.x+dx,camera.y+dy);if(instant)immediateCamera();else cameraLayout()}
+function wheelMovement(e){
+ if(state!=='village'||overview||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(native){if(Math.abs(e.deltaX)>0&&!e.shiftKey)return;const unit=e.deltaMode===1?18:e.deltaMode===2?view.clientWidth:1;const d=(e.deltaY||e.deltaX)*unit;if(d){e.preventDefault();view.scrollLeft+=d}return;}
+ const {w,h,dw,dh}=dimensions(),canX=dw>w+1,canY=dh>h+1;
+ if(!canX&&!canY)return;
+ const unit=e.deltaMode===1?18:e.deltaMode===2?Math.max(w,h):1;
+ let x=e.deltaX*unit,y=e.deltaY*unit;
+ if(canX&&(!canY||Math.abs(x)<1)){x+=y;y=0}else if(canY&&!canX){y+=x;x=0}
+ if(e.shiftKey&&canX){x+=y;y=0}
+ if(!x&&!y)return;e.preventDefault();
+ // Work from the clamped camera position so reversing at a path edge responds immediately.
+ position(camera.x,camera.y);look(canX?x/dw:0,canY?y/dh:0,true);
+}
+view.addEventListener('wheel',wheelMovement,{passive:false});
+$('overview').addEventListener('click',()=>{overview=!overview;camera={x:.50,y:.57,zoom:1};$('overview').setAttribute('aria-pressed',String(overview));$('overview').textContent=overview?'Return to walking view':'View whole village';cameraLayout()});
+$('look-left').addEventListener('click',()=>look(-.18,0));$('look-right').addEventListener('click',()=>look(.18,0));
+view.addEventListener('keydown',e=>{const keys={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.10],ArrowDown:[0,.10]};if(keys[e.key]&&state==='village'){e.preventDefault();look(...keys[e.key])}});
+view.addEventListener('pointerdown',e=>{if(state!=='village'||native||!e.isPrimary||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,camera:{...camera},moved:false}});
+view.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7&&!drag.moved)return;if(!drag.moved){drag.moved=true;walking();position(camera.x,camera.y);drag.camera={...camera};view.setPointerCapture(e.pointerId);view.classList.add('dragging')}const {dw,dh}=dimensions();position(drag.camera.x-(e.clientX-drag.x)/dw,drag.camera.y-(e.clientY-drag.y)/dh);cameraLayout()});
+const endDrag=e=>{if(drag&&drag.id===e.pointerId){if(drag.moved)draggedUntil=performance.now()+350;drag=null;view.classList.remove('dragging')}};
+view.addEventListener('pointerup',endDrag);view.addEventListener('pointercancel',endDrag);view.addEventListener('lostpointercapture',endDrag);
+for(const id of ['walk','briar-door','artistic-door'])$(id).addEventListener('click',e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;e.preventDefault();if(performance.now()<draggedUntil)return;setRoute($(id).hash.slice(1),id)});
+document.querySelectorAll('[data-leave-shop]').forEach(a=>a.addEventListener('click',e=>{if(e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;e.preventDefault();setRoute('village')}));
+$('return-hub').addEventListener('click',async e=>{if(reduced()||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;e.preventDefault();veil.classList.add('closed');await pause(440);location.assign($('return-hub').href)});
+window.addEventListener('hashchange',()=>travel(valid()));
+window.addEventListener('pageshow',e=>{if(e.persisted){veil.classList.remove('closed');if(state==='village')immediateCamera()}});
+nativeDevice.addEventListener('change',()=>{if(state==='village')immediateCamera()});window.addEventListener('resize',()=>{immediateCamera()});window.addEventListener('keydown',e=>{if(e.key==='Escape'&&(isShop(state)||location.hash==='#all-stalls'||location.hash==='#request')){e.preventDefault();location.hash='village'}});
+present('village');
+const first=valid();
+if(first==='village'){
+  // Keep the ordinary clean marketplace URL; do not break existing deep links.
+  nativeHold=true;camera={x:.50,y:.57,zoom:1.14};immediateCamera();veil.classList.remove('closed');
+  camera={x:.50,y:.57,zoom:1};cameraLayout();
+  pause(1200).then(()=>{if(state==='village'&&generation===0){nativeHold=false;cameraLayout()}});
+}else{cameraLayout();travel(first,true)}
+
+
+</script></body></html>

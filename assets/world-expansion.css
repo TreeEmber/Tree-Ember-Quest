@@ -125,3 +125,6 @@ radial-gradient(ellipse at 50% 28%,#5f928280,transparent 60%),repeating-radial-g
 @media(prefers-reduced-motion:reduce){
   #r-walk:checked~.walk.forest-handoff::after{display:none!important;animation:none!important}
 }
+
+/* Oaken Emporium: approved immersive handoff; unchanged hub art/hotspots. */
+.hub .hub-frame.oaken-approach{transform-origin:80% 39%;transform:scale(2.65);filter:brightness(.38);transition:transform .85s cubic-bezier(.2,.72,.18,1),filter .85s ease}.hub.oaken-leaving{overflow:hidden;}@media(prefers-reduced-motion:reduce){.hub .hub-frame.oaken-approach{transform:none!important;filter:none!important;transition:none!important}}
